@@ -30,7 +30,7 @@ resource "aws_iam_role_policy" "api_handler_policy" {
       },
       {
         Effect   = "Allow",
-        Action   = ["dynamodb:PutItem", "dynamodb:GetItem"]
+        Action   = ["dynamodb:PutItem", "dynamodb:GetItem", "dynamodb:Query"]
         Resource = aws_dynamodb_table.shariangan_table.arn
       },
       {

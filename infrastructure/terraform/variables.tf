@@ -4,16 +4,28 @@ variable "aws_region" {
   default     = "us-west-2"
 }
 
+variable "gcp_project_id" {
+  type        = string
+  description = "GCP project ID"
+  default     = "sharingan-ai-anmol-26"
+}
+
 variable "gcp_region" {
   type        = string
   description = "GCP region for this project"
-  default     = "us-west-1"
+  default     = "us-west1"
 }
 
 variable "gcp_zone" {
   type        = string
   description = "GCP zone for this project"
-  default     = "us-west-1a"
+  default     = "us-west1-a"
+}
+
+variable "gcp_analytics_bucket" {
+  type = string
+  description = "GCP analytics bucket"
+  default = "sharingan-ai-analytics-anmol-26"
 }
 
 variable "bucket_id" {

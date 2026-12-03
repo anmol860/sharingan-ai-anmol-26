@@ -56,6 +56,20 @@
       color: #e04a4a;
     }
 
+    .auth-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guest-badge {
+      font-size: 0.8rem;
+      color: #9a9aa4;
+      border: 1px solid #242428;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
     .auth-link {
       background: none;
       border: none;
@@ -72,7 +86,7 @@
 
     main {
       width: 100%;
-      max-width: 460px;
+      max-width: 520px;
       margin: 84px auto 0;
       padding: 0 20px 60px;
       text-align: center;
@@ -165,6 +179,89 @@
       animation: spin 0.75s linear infinite;
     }
 
+    .preview {
+      max-width: 100%;
+      max-height: 180px;
+      margin: 0 auto 16px;
+      border-radius: 10px;
+      border: 1px solid #242428;
+      display: block;
+      object-fit: contain;
+    }
+
+    .history {
+      margin-top: 44px;
+      text-align: left;
+    }
+
+    .history h2 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #a1a1aa;
+      margin-bottom: 12px;
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #111113;
+      border: 1px solid #242428;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .history-table th,
+    .history-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #1e1e22;
+    }
+
+    .history-table th {
+      color: #8a8a93;
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+
+    .history-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .history-table td:nth-child(2),
+    .history-table td:nth-child(3) {
+      white-space: nowrap;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #8a8a93;
+    }
+
+    .page-btn {
+      padding: 6px 12px;
+      border: 1px solid #242428;
+      border-radius: 8px;
+      background: #111113;
+      color: #d4d4d8;
+      font: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: #3a3a42;
+      background: #161619;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -184,18 +281,41 @@
       <div>Sharingan<span>AI</span></div>
     </div>
 
-    <button id="login-btn" class="auth-link">Login</button>
-    <button id="logout-btn" class="auth-link hidden">Logout</button>
+    <div class="auth-actions">
+      <span id="guest-badge" class="guest-badge">Guest mode</span>
+      <button id="login-btn" class="auth-link">Login</button>
+      <button id="logout-btn" class="auth-link hidden">Logout</button>
+    </div>
   </header>
 
   <main>
     <h1>Identify Anime Characters</h1>
 
     <input type="file" id="file" class="file-input" accept="image/*" />
+    <img id="preview" class="preview hidden" alt="Selected character preview" />
     <button id="select-btn" class="btn-select" type="button">Select Image</button>
     <button id="btn-upload" class="btn-primary" type="button">Identify Character</button>
 
     <div id="status" class="status"></div>
+
+    <section id="history-section" class="history hidden">
+      <h2>Past Results</h2>
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Character</th>
+            <th>Model</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+      <div id="history-pagination" class="pagination hidden">
+        <button id="prev-page" class="page-btn" type="button">← Prev</button>
+        <span id="page-info"></span>
+        <button id="next-page" class="page-btn" type="button">Next →</button>
+      </div>
+    </section>
   </main>
 
   <script src="index.js"></script>

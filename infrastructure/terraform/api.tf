@@ -51,6 +51,12 @@ resource "aws_apigatewayv2_route" "get_upload_status" {
   target    = "integrations/${aws_apigatewayv2_integration.api_handler_integration.id}"
 }
 
+resource "aws_apigatewayv2_route" "list_uploads" {
+  api_id    = aws_apigatewayv2_api.http_api.id
+  route_key = "GET /uploads"
+  target    = "integrations/${aws_apigatewayv2_integration.api_handler_integration.id}"
+}
+
 
 
 output "api_endpoint_url" {

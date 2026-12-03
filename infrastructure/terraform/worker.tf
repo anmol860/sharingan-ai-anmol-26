@@ -21,7 +21,7 @@ resource "aws_lambda_function" "ai_worker" {
   s3_bucket        = aws_s3_object.ai_worker_package.bucket
   s3_key           = aws_s3_object.ai_worker_package.key
   source_code_hash = data.archive_file.ai_worker_zip.output_base64sha256
-  memory_size      = 512
+  memory_size      = 1024
   timeout          = 30
   architectures    = ["arm64"]
 
@@ -29,6 +29,9 @@ resource "aws_lambda_function" "ai_worker" {
     variables = {
       BUCKET_NAME = aws_s3_bucket.image_storage.id
       TABLE_NAME  = aws_dynamodb_table.shariangan_table.name
+      GCP_PROJECT_ID = var.gcp_project_id
+      GCP_SA_KEY = base64decode(google_service_account_key.ai_worker_key.private_key)
+      GCP_ANALYTICS_BUCKET = google_storage_bucket.analytics_bucket.name
     }
   }
 }
